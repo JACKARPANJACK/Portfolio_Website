@@ -1,7 +1,6 @@
 import { useEffect, useState, useRef } from 'react'
 import './App.css'
 import genosIdle from './assets/default/genos_idle.gif'
-// ... (omitting some imports for brevity if I could, but I MUST NOT unless using the tool correctly. Wait, replace_string_in_file needs EXACT string).
 import genosSuperMove from './assets/Animations/genos_super_move.gif'
 import genosBlink from './assets/default/genos_blink.gif'
 import genosBlush from './assets/default/genos_blush.gif'
@@ -49,13 +48,13 @@ import { TrackingMissiles } from './components/TrackingMissiles'
 
 const profile = {
   name: 'ARPAN PARAMANIK',
-  roles: 'Game Developer | Software Engineer | Full-Stack and Android Developer',
+  roles: 'Gameplay Programmer | Unity, Godot & C#',
   location: 'Bhubaneswar, Odisha, India',
   phone: '+91 9382287837',
   email: 'aparamanik132@gmail.com',
   linkedin: 'https://www.linkedin.com/in/arpan-paramanik-7163912a0/',
   github: 'https://github.com/JACKARPANJACK',
-  artstation: 'https://www.artstation.com/',
+  artstation: 'https://milesmorales6.artstation.com/',
   deviantart: 'https://www.deviantart.com/arpangtasa',
   youtube: 'https://www.youtube.com/@incinerate162',
   x: 'https://x.com/miles_mora91146',
@@ -154,7 +153,7 @@ const threeDArtItems = [
   {
     title: 'Genos Unity Prototype',
     summary: 'Gameplay with character rig and action presentation.',
-    link: 'https://github.com/JACKARPANJACK/Genos_Unity',
+    link: 'https://github.com/JACKARPANJACK/Genos-Unity',
     label: 'View Project',
   },
   {
@@ -256,7 +255,7 @@ function MusicPlayer() {
 
 
 const summary =
-  'Passionate software and game developer with hands-on experience in game development, Android applications, full-stack web development, and cybersecurity research. Experienced in building gameplay systems, interactive applications, and scalable software solutions using Unity, React.js, Node.js, Django, Java, and Android frameworks with a strong focus on performance, usability, and polished user experiences.'
+  'I build player controllers, combat systems, and gameplay tools in Unity and Godot. My projects range from a timed 3D kitchen game to an action platformer and custom movesets for Metal Gear Rising.'
 
 const videoSections = [
   {
@@ -416,7 +415,18 @@ const workExperience = [
   },
 ]
 
+const yesChef = {
+  title: 'Yes Chef!',
+  summary: 'Run a timed kitchen as Chef Genos in this unofficial One Punch Man fan game. Prep ingredients, juggle orders, and keep your combo going through the rush.',
+  stack: ['Unity 6', 'C#', 'Gameplay Systems'],
+  live: '',
+  liveLabel: 'Play in Browser',
+  status: 'Web build in progress',
+  repo: 'https://github.com/JACKARPANJACK/yes-chef-unity',
+}
+
 const projects = [
+  yesChef,
   {
     title: 'Trapped 2.0 - Escape Room Game',
     summary: 'Built in Unity 2022 with a focus on intuitive gameplay and immersive player experience.',
@@ -450,7 +460,7 @@ const projects = [
     summary: 'Gameplay prototype emphasizing movement fluidity and high-control player mechanics.',
     stack: ['Unity', 'Movement Tech'],
     live: '',
-    repo: 'https://github.com/JACKARPANJACK/Genos_Unity',
+    repo: 'https://github.com/JACKARPANJACK/Genos-Unity',
   },
   {
     title: 'GENOS BOT (AI Chatbot + Live2D)',
@@ -822,7 +832,7 @@ function App() {
       </div>
 
       <header className="topbar">
-        <p className="brand">ARPAN // PORTFOLIO</p>
+        <p className="brand">ARPAN // GENOS</p>
         <nav>
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
@@ -883,7 +893,6 @@ function App() {
           <p className="eyebrow">SYSTEM ONLINE</p>
           <h1>
             {profile.name}
-            <span> Dedicated to Excellence</span>
           </h1>
           <p className="role-line">{profile.roles}</p>
           <p className="meta-line">{profile.location}</p>
@@ -891,6 +900,9 @@ function App() {
             {summary}
           </p>
           <div className="cta-row" id="connect">
+            <a href={yesChef.live || yesChef.repo} className="featured-cta" target="_blank" rel="noreferrer">
+              {yesChef.live ? 'Play Yes Chef!' : 'Yes Chef! source'}
+            </a>
             <a href={profile.github} target="_blank" rel="noreferrer">
               GitHub Profile
             </a>
@@ -1049,10 +1061,10 @@ function App() {
               <div className="card-actions">
                 {project.live ? (
                   <a href={project.live} target="_blank" rel="noreferrer">
-                    Live Demo
+                    {project.liveLabel || 'Live Demo'}
                   </a>
                 ) : (
-                  <span className="disabled-link">No live demo</span>
+                  <span className="disabled-link">{project.status || 'No live demo'}</span>
                 )}
                 <a href={project.repo} target="_blank" rel="noreferrer">
                   Source Code

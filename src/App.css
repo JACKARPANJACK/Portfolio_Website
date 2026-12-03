@@ -1641,15 +1641,15 @@ footer {
   100% { top: 140%; }
 }
 
-/* Topbar Float Effect */
+/* Topbar Glow Effect */
 .topbar {
-  animation: float-bar 6s ease-in-out infinite;
+  animation: topbar-glow 6s ease-in-out infinite;
   box-shadow: 0 5px 15px rgba(0,230,214,0.05);
 }
 
-@keyframes float-bar {
-  0%, 100% { transform: translateY(0); box-shadow: 0 5px 15px rgba(0,230,214,0.05); }
-  50% { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,230,214,0.15); }
+@keyframes topbar-glow {
+  0%, 100% { box-shadow: 0 5px 15px rgba(0,230,214,0.05); }
+  50% { box-shadow: 0 8px 25px rgba(0,230,214,0.15); }
 }
 
 /* Navigation Link Hover */
@@ -2071,4 +2071,16 @@ footer {
   filter: drop-shadow(0 0 15px rgba(255, 80, 0, 1));
   transform: scale(1.2);
   transition: 0.2s ease;
+}
+
+
+.cta-row .featured-cta {
+  color: var(--sun);
+  border-color: var(--sun);
+}
+
+.cta-row a:focus-visible,
+.card-actions a:focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: 3px;
 }
