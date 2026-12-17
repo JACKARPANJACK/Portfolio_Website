@@ -372,9 +372,9 @@ const skillGroups = [
 
 const workExperience = [
   {
-    role: 'Game Developer',
-    org: 'ThunkPlay | India',
-    duration: 'May 2025 - Jan 2026',
+    role: 'Game Developer / Gameplay Programmer Intern',
+    org: 'Arteon Interactive | India',
+    duration: 'Jul 2025 - Jan 2026',
     points: [
       'Developed gameplay mechanics and combat systems using Unity and C#.',
       'Collaborated with artists and designers to integrate 3D and 2D assets into playable builds.',
@@ -431,14 +431,12 @@ const projects = [
     title: 'Trapped 2.0 - Escape Room Game',
     summary: 'Built in Unity 2022 with a focus on intuitive gameplay and immersive player experience.',
     stack: ['Unity 2022', 'Gameplay Design'],
-    live: 'https://jackarpanjack.github.io/yes-chef-unity/',
     repo: 'https://github.com/CricketFan18/Trapped_2.0/tree/Arpan',
   },
   {
     title: 'Overkill - Hackathon Game',
     summary: 'Rapidly prototyped and iterated gameplay systems in a collaborative Unity 6 team setup.',
     stack: ['Unity 6', 'Rapid Prototyping'],
-    live: 'https://jackarpanjack.github.io/yes-chef-unity/',
     repo: 'https://github.com/JACKARPANJACK/Overkill',
   },
   {
@@ -452,28 +450,24 @@ const projects = [
     title: 'GFG 2D Platformer',
     summary: 'Implemented local multiplayer gameplay systems and level interaction mechanics.',
     stack: ['Unity', 'Multiplayer'],
-    live: 'https://jackarpanjack.github.io/yes-chef-unity/',
     repo: 'https://github.com/JACKARPANJACK/GFG-2D-Platformer',
   },
   {
     title: 'Genos Unity',
     summary: 'Gameplay prototype emphasizing movement fluidity and high-control player mechanics.',
     stack: ['Unity', 'Movement Tech'],
-    live: 'https://jackarpanjack.github.io/yes-chef-unity/',
     repo: 'https://github.com/JACKARPANJACK/Genos-Unity',
   },
   {
     title: 'GENOS BOT (AI Chatbot + Live2D)',
     summary: 'Developed personality-driven conversational features and animated reactions.',
     stack: ['AI', 'Live2D', 'Bot Systems'],
-    live: 'https://jackarpanjack.github.io/yes-chef-unity/',
     repo: 'https://github.com/JACKARPANJACK/GENOS_BOT',
   },
   {
     title: 'Sanskrit NLP Bhagavad Gita Explorer',
     summary: 'Collaborative NLP parsing and sentiment analysis system for Sanskrit text exploration.',
     stack: ['NLP', 'Python'],
-    live: 'https://jackarpanjack.github.io/yes-chef-unity/',
     repo: 'https://github.com/JACKARPANJACK/Dummy-NLP_Sanskrit_Parser_sentiment_analyser',
   },
 ]
