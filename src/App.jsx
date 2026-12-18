@@ -157,10 +157,10 @@ const threeDArtItems = [
     label: 'View Project',
   },
   {
-    title: 'Nikke AOG Build',
-    summary: 'Stylized character/action production with VFX focus.',
-    link: 'https://github.com/JACKARPANJACK/Nikke-Adventure-of-Goddess',
-    label: 'View Repository',
+    title: 'NIKKE: Adventure of Goddess',
+    summary: 'See the character work, boss encounters, and combat effects in motion.',
+    link: '#nikke-aog',
+    label: 'Watch NIKKE showcase',
   },
 ]
 const musicTracks = [
@@ -284,13 +284,6 @@ const videoSections = [
     title: 'Resident Evil Mod GTA SA',
     videos: [
       { url: 'https://youtu.be/b2q8nbTxlc4?si=g0bRf_Ph_CxUg89O', label: 'Resident Evil Mod' },
-    ],
-  },
-  {
-    title: 'Nikke AOG Footage',
-    videos: [
-      { url: 'https://youtu.be/PWxPk00_J-M?si=sTbn4jC6gUmcVwBa', label: 'Nikke AOG 1' },
-      { url: 'https://youtu.be/TVZwws1nI2I', label: 'Nikke AOG 2' },
     ],
   },
 ]
@@ -425,6 +418,84 @@ const yesChef = {
   repo: 'https://github.com/JACKARPANJACK/yes-chef-unity',
 }
 
+const nikkeMedia = [
+  {
+    id: 'U-QaDYbsLJg',
+    title: 'Reveal Trailer',
+    description: 'A cinematic introduction to the project and its combat.',
+  },
+]
+
+function NikkeShowcase() {
+  const [playing, setPlaying] = useState({})
+  return (
+    <section className="info-board nikke-showcase" id="nikke-aog" aria-labelledby="nikke-title">
+      <header className="nikke-intro">
+        <p className="eyebrow">Featured Game · Unofficial fan project</p>
+        <h2 id="nikke-title" className="section-title">NIKKE: Adventure of Goddess</h2>
+        <p>A 2D action platformer built in Godot with C#. My work includes character movement, lock-on combat, boss encounters, and combat presentation. Based on NIKKE by SHIFT UP; this is an unofficial fan project.</p>
+        <ul className="stack-list" aria-label="Technology and contributions">
+          <li>Godot 4</li><li>C#</li><li>Gameplay Programming</li><li>Boss Design</li>
+        </ul>
+      </header>
+      <div className="nikke-media-grid">
+        {nikkeMedia.map((clip) => (
+          <article className="nikke-media-card" key={clip.id}>
+            <div className="nikke-player">
+              {playing[clip.id] ? (
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${clip.id}?autoplay=1&playsinline=1${clip.seconds ? `&start=${clip.seconds}` : ''}`}
+                  title={`NIKKE: Adventure of Goddess — ${clip.title}`}
+                  allow="autoplay; encrypted-media; picture-in-picture; web-share"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
+              ) : (
+                <button
+                  className="nikke-play"
+                  type="button"
+                  aria-label={`Play NIKKE: Adventure of Goddess ${clip.title}`}
+                  onClick={() => setPlaying((previous) => ({ ...previous, [clip.id]: true }))}
+                >
+                  <img src={`https://i.ytimg.com/vi/${clip.id}/hqdefault.jpg`} alt="" loading="lazy" />
+                  <span aria-hidden="true">▶</span>
+                </button>
+              )}
+            </div>
+            <div className="nikke-media-copy">
+              <h3>{clip.title}</h3>
+              <p>{clip.description}</p>
+              <a href={`https://youtu.be/${clip.id}${clip.seconds ? `?t=${clip.seconds}s` : ''}`} target="_blank" rel="noreferrer" aria-label={`Watch ${clip.title} on YouTube (opens in a new tab)`}>
+                Watch on YouTube
+              </a>
+            </div>
+          </article>
+        ))}
+        <article className="nikke-media-card">
+          <div className="nikke-player">
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster={`${import.meta.env.BASE_URL}media/nikke-aog-gameplay.webp`}
+              aria-label="NIKKE: Adventure of Goddess gameplay demo"
+            >
+              <source src={`${import.meta.env.BASE_URL}media/nikke-aog-gameplay.mp4`} type="video/mp4" />
+            </video>
+          </div>
+          <div className="nikke-media-copy">
+            <h3>Gameplay Demo</h3>
+            <p>Development footage: Outer Rim evacuation, Scarlet vs. Rose, Crystal Chamber, and Mirror Container.</p>
+            <a href={`${import.meta.env.BASE_URL}media/nikke-aog-gameplay.mp4`} target="_blank" rel="noreferrer">
+              Open gameplay video
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  )
+}
+
 const projects = [
   yesChef,
   {
@@ -440,11 +511,10 @@ const projects = [
     repo: 'https://github.com/JACKARPANJACK/Overkill',
   },
   {
-    title: 'Nikke: Adventure of Goddess',
-    summary: 'Action platformer in Godot focused on combat responsiveness, effects, and gameplay feel.',
-    stack: ['Godot', 'Combat Systems'],
-    live: 'https://youtu.be/PWxPk00_J-M?si=bwQRHaZdzskDc9bk',
-    repo: 'https://github.com/JACKARPANJACK/Nikke-Adventure-of-Goddess',
+    title: 'NIKKE: Adventure of Goddess',
+    summary: '2D action platformer featuring lock-on combat, character abilities, and boss encounters.',
+    stack: ['Godot', 'C#', 'Combat Systems'],
+    showcase: '#nikke-aog',
   },
   {
     title: 'GFG 2D Platformer',
@@ -832,6 +902,7 @@ function App() {
           <a href="#skills">Skills</a>
           <a href="#experience">Experience</a>
           <a href="#projects">Projects</a>
+          <a href="#nikke-aog">NIKKE AOG</a>
           <a href="#art-2d">2D Art</a>
           <a href="#art-3d">3D Art</a>
           <a href="#animations">Animations</a>
@@ -991,6 +1062,8 @@ function App() {
         </div>
       </section>
 
+      <NikkeShowcase />
+
       <ExpandableSection id="skills" title="Technical Skills" onMouseEnter={() => triggerReaction('core', 2500)}>
           <div className="tech-stack-icons" style={{ display: 'flex', flexWrap: 'wrap', gap: '15px', justifyContent: 'center', marginBottom: '1.5rem', background: 'rgba(8, 13, 24, 0.4)', padding: '1rem', borderRadius: '1rem', border: '1px solid var(--line)' }}>
             {techStackIcons.map(tech => (
@@ -1053,16 +1126,18 @@ function App() {
                 ))}
               </ul>
               <div className="card-actions">
-                {project.live ? (
+                {project.showcase ? (
+                  <a href={project.showcase}>Watch the showcase</a>
+                ) : project.live ? (
                   <a href={project.live} target="_blank" rel="noreferrer">
                     {project.liveLabel || 'Live Demo'}
                   </a>
                 ) : (
                   <span className="disabled-link">{project.status || 'No live demo'}</span>
                 )}
-                <a href={project.repo} target="_blank" rel="noreferrer">
-                  Source Code
-                </a>
+                {project.repo && (
+                  <a href={project.repo} target="_blank" rel="noreferrer">Source Code</a>
+                )}
               </div>
             </article>
           ))}
@@ -1116,7 +1191,7 @@ function App() {
             <article className="asset-card" key={item.title}>
               <p className="card-title">{item.title}</p>
               <p className="card-summary">{item.summary}</p>
-              <a href={item.link} target="_blank" rel="noreferrer" className="mini-link">
+              <a href={item.link} target={item.link.startsWith('#') ? undefined : '_blank'} rel="noreferrer" className="mini-link">
                 {item.label}
               </a>
             </article>
